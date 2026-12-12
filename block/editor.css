@@ -1,0 +1,201 @@
+/* Code Beautifier Block - editor. */
+
+.cbb-editor__frame {
+	border: 1px solid #d0d7de;
+	border-radius: 8px;
+	background: #f6f8fa;
+	overflow: hidden;
+}
+
+.cbb-editor__head {
+	display: flex;
+	gap: 10px;
+	padding: 6px 14px;
+	border-bottom: 1px solid #d0d7de;
+	background: #eef1f4;
+	color: #59636e;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.cbb-editor__title {
+	white-space: normal;
+	font-weight: 400;
+	text-transform: none;
+	letter-spacing: normal;
+	overflow-wrap: anywhere;
+}
+
+.cbb-editor .cbb-editor__input,
+.cbb-editor .cbb-editor__input:focus {
+	display: block;
+	width: 100%;
+	min-height: 4.5em;
+	margin: 0;
+	padding: 14px 16px;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background: transparent;
+	color: #1f2328;
+	font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+	font-size: 14px;
+	line-height: 1.65;
+	tab-size: 4;
+	white-space: pre;
+	overflow-x: auto;
+	resize: none;
+}
+
+/* Head of the editing view: language, file name, line count and the main settings at a glance. */
+.cbb-editor__head {
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.cbb-editor__lang {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.cbb-editor__lang::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #8c959f;
+}
+
+.cbb-editor__lang[data-lang="php"]::before { background: #777bb3; }
+.cbb-editor__lang[data-lang="javascript"]::before { background: #e5c100; }
+.cbb-editor__lang[data-lang="typescript"]::before { background: #3178c6; }
+.cbb-editor__lang[data-lang="css"]::before { background: #663399; }
+.cbb-editor__lang[data-lang="html"]::before { background: #e34c26; }
+.cbb-editor__lang[data-lang="bash"]::before,
+.cbb-editor__lang[data-lang="powershell"]::before { background: #3fb950; }
+.cbb-editor__lang[data-lang="python"]::before { background: #3572a5; }
+.cbb-editor__lang[data-lang="sql"]::before { background: #e38c00; }
+.cbb-editor__lang[data-lang="diff"]::before { background: #2da44e; }
+
+.cbb-editor__title {
+	padding-left: 10px;
+	border-left: 1px solid #d0d7de;
+	font-family: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+}
+
+.cbb-editor__meta {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-left: auto;
+	font-weight: 400;
+	letter-spacing: normal;
+	text-transform: none;
+}
+
+.cbb-editor__chip {
+	padding: 0 7px;
+	border: 1px solid #d0d7de;
+	border-radius: 999px;
+	background: #fff;
+	line-height: 18px;
+}
+
+.cbb-editor__chip.is-on {
+	border-color: #1a7f37;
+	color: #1a7f37;
+}
+
+.cbb-editor__chip.is-mark {
+	border-color: #d4a72c;
+	background: #fff8c5;
+	color: #6c4a00;
+}
+
+.cbb-editor__invalid .components-base-control__help {
+	color: #b32d2e;
+}
+
+/* 1.2.0: line numbers next to the code; a click switches the highlighting of a line. */
+.cbb-editor__body {
+	display: flex;
+	align-items: stretch;
+}
+
+.cbb-editor__gutter {
+	flex: none;
+	display: flex;
+	flex-direction: column;
+	padding: 14px 0;
+	border-right: 1px solid #d0d7de;
+	background: #eef1f4;
+	font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+	font-size: 14px;
+	line-height: 1.65;
+}
+
+.cbb-editor .cbb-editor__num {
+	display: block;
+	height: 1.65em;
+	min-width: 3.2em;
+	margin: 0;
+	padding: 0 8px 0 10px;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: #57606a;
+	font: inherit;
+	line-height: inherit;
+	text-align: right;
+	cursor: pointer;
+}
+
+.cbb-editor .cbb-editor__num:hover {
+	color: #1f2328;
+	background: rgba(212, 167, 44, 0.12);
+}
+
+.cbb-editor .cbb-editor__num:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: -2px;
+}
+
+.cbb-editor .cbb-editor__num.is-marked {
+	color: #1f2328;
+	font-weight: 600;
+	background: rgba(212, 167, 44, 0.28);
+	box-shadow: inset -3px 0 0 #d4a72c;
+}
+
+.cbb-editor__field {
+	position: relative;
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: 14px;
+	line-height: 1.65;
+}
+
+.cbb-editor__marks span {
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 1.65em;
+	background: rgba(212, 167, 44, 0.18);
+	pointer-events: none;
+}
+
+.cbb-editor .cbb-editor__field .cbb-editor__input {
+	position: relative;
+	z-index: 1;
+}
+
+.cbb-editor__chip.is-warn {
+	border-color: #bf8700;
+	background: #fff8c5;
+	color: #6c4a00;
+}
